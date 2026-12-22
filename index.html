@@ -20,10 +20,10 @@
     --tagA:#1e4d8c;--tagB:#065f46;--tagC:#7c3aed;--tagD:#b45309;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-top:calc(52px + env(safe-area-inset-top))}
-  nav{background:var(--navy);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:100;box-shadow:0 2px 12px #0005;flex-wrap:wrap;padding-top:env(safe-area-inset-top);padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-top:0}
+  nav{background:var(--navy);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0005;flex-wrap:wrap;padding-top:env(safe-area-inset-top);padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
   .nav-brand{display:flex;align-items:center;gap:.5rem;padding:.75rem 0;color:#fff;font-size:.85rem;font-weight:700;line-height:1.3;flex-shrink:0}
-  .nav-tabs{display:flex;flex-wrap:wrap}
+  .nav-tabs{display:flex;flex-wrap:wrap;min-width:0}\n  @media(max-width:620px){nav{display:block;padding-bottom:.25rem}.nav-brand{padding:.55rem 0 .45rem;font-size:.9rem}.nav-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -.35rem;padding:0 .35rem}.nav-tabs::-webkit-scrollbar{display:none}.nav-tab{flex:0 0 auto;padding:.7rem .58rem;font-size:.8rem}}
   .nav-tab{background:none;border:none;color:#93c5fd;padding:.75rem .6rem;cursor:pointer;font-size:.78rem;border-bottom:3px solid transparent;transition:.2s;white-space:nowrap}
   .nav-tab:hover{color:#fff}.nav-tab.active{color:#fff;border-bottom-color:var(--accent2)}
   .admin-pill{display:inline-flex;align-items:center;gap:.3rem;background:#dcfce7;color:#166534;border-radius:99px;padding:.18rem .6rem;font-size:.72rem;font-weight:700;margin-left:.5rem}
@@ -216,7 +216,7 @@
     <button class="nav-tab active" onclick="switchPage('home',this)">🏠 首頁</button>
     <button class="nav-tab" onclick="switchPage('articles',this)">📝 文章</button>
     <button class="nav-tab" onclick="switchPage('discuss',this)">🗣️ 討論區</button>
-    <button class="nav-tab" onclick="switchPage('resources',this)">📦 資源</button>
+    <button class="nav-tab" onclick="switchPage('resources',this)">📦 資源</button>\n    <button class="nav-tab" onclick="switchPage('ai-tools',this)">🤖 AI 工具分享</button>
     <button class="nav-tab" onclick="switchPage('feedback',this)">📮 投稿與建議</button>
     <button class="nav-tab" onclick="switchPage('admin',this)">⚙️ 管理 <span class="notif-badge" id="badge-nav-admin" style="display:none;vertical-align:middle"></span></button>
   </div>
@@ -344,6 +344,12 @@
   </div>
 </div>
 
+<!-- AI TOOLS -->
+<div class="page" id="page-ai-tools">
+  <div class="hero" style="padding:1.4rem"><div class="hero-tag">🤖 AI 工具交流</div><h1 style="font-size:1.3rem">AI 工具分享專區</h1><p>分享實用的 AI 工具、網站與應用心得，讓好工具在同仁之間流動。</p><button class="btn btn-green" style="margin-top:.85rem" onclick="switchPage('feedback',document.querySelectorAll('.nav-tab')[5]);switchFeedbackTab('submit');G('sub-theme').value='AI_TOOL';toggleSubmissionFields()">✍️ 分享一個 AI 工具</button></div>
+  <div class="sec-title">工具分享</div><div class="res-list" id="aiToolList"><div class="loading">載入中...</div></div><p style="font-size:.78rem;color:var(--muted);text-align:center">歡迎投稿分享，經管理員審核後就會刊登。</p>
+</div>
+
 <!-- RESOURCES -->
 <div class="page" id="page-resources">
   <div class="hero" style="padding:1.4rem">
@@ -375,8 +381,10 @@
           <option value="A">主題 A：人事人員常態業務 AI 導入案例</option>
           <option value="B">主題 B：115年人事業務績效考核 AI 導入案例</option>
           <option value="C">主題 C：通用性公務場景導入案例</option>
+          <option value="AI_TOOL">🤖 AI 工具分享</option>
         </select>
       </div>
+      <div id="toolSubmissionFields" style="display:none;background:#f0f7ff;border:1px solid var(--border);border-radius:.6rem;padding:.75rem;margin-bottom:.7rem"><div style="margin-bottom:.6rem"><label>工具分類 *</label><select id="sub-tool-category"><option>文字與寫作</option><option>圖片與設計</option><option>影音與簡報</option><option>資料分析</option><option>辦公效率</option><option>其他</option></select></div><div><label>工具網址 *</label><input id="sub-tool-url" type="url" placeholder="https://..."/></div></div>
       <div style="margin-bottom:.7rem"><label>姓名或暱稱</label><input id="sub-name" type="text" placeholder="輸入姓名、暱稱，或留空匿名"/><div class="anon-hint">💡 可留空，將以「匿名」發表</div></div>
       <div style="margin-bottom:.7rem"><label>Email（必填，審核結果通知用）*</label><input id="sub-email" type="email" placeholder="your@email.gov.tw"/></div>
       <div style="margin-bottom:.7rem"><label>文章標題 *</label><input id="sub-title" type="text" placeholder="文章標題"/></div>
@@ -864,7 +872,7 @@ async function handleHashRoute(){
       document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
       G('page-'+id).classList.add('active'); document.querySelectorAll('.nav-tab')[idx].classList.add('active');
       if(id==='home')renderHome();if(id==='articles')showThemeView();if(id==='discuss')renderDiscList();
-      if(id==='resources')renderResources();if(id==='admin')renderAdminGate();return true;
+      if(id==='resources')renderResources();if(id==='ai-tools')renderAiTools();if(id==='admin')renderAdminGate();return true;
     }
   }
   const am=hash.match(/^#article=(.+)$/);
@@ -1208,10 +1216,16 @@ async function deleteDiscComment(cId,discId){
 }
 
 // ── RESOURCES ──
+async function renderAiTools(){
+  SH('aiToolList','<div class="loading">載入中...</div>');
+  try{const rows=await sb('GET','resources',{category:'eq.AI工具',order:'created_at.desc'});SH('aiToolList',rows.length?rows.map(r=>`<div class="ac-section"><div class="ac-header"><span class="chip">🤖 AI 工具分享</span><span class="ac-time">${(r.created_at||'').slice(0,10)}</span></div><h3 style="font-size:.98rem;color:var(--navy);margin-bottom:.4rem">${esc(r.title)}</h3><p style="font-size:.83rem;line-height:1.65;margin-bottom:.7rem;white-space:pre-wrap">${esc(r.description||'')}</p><a class="btn btn-primary btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">前往使用 ↗</a></div>`).join(''):'<p style="color:var(--muted);font-size:.84rem;padding:.5rem">目前還沒有工具分享，歡迎投稿第一個 AI 工具！</p>');}
+  catch(e){SH('aiToolList','<p style="color:var(--muted);font-size:.84rem;text-align:center;padding:1rem">⚠️ 載入失敗，請稍後重新整理。</p>');}
+}
+
 async function renderResources(){
   SH('resList','<div class="loading">載入中...</div>');
   try{
-    const rows=await sb('GET','resources',{order:'created_at.desc'});
+    const rows=await sb('GET','resources',{category:'neq.AI工具',order:'created_at.desc'});
     SH('resList',rows.length?rows.map(r=>`<div class="res-item"><span style="font-size:1.2rem">📄</span><div style="flex:1"><a href="${esc(r.url)}" target="_blank">${esc(r.title)}</a><div class="res-meta">${esc(r.category)} · ${(r.created_at||'').slice(0,10)}</div></div><span class="chip">${esc(r.category)}</span></div>`).join(''):'<p style="color:var(--muted);font-size:.84rem;padding:.5rem">尚無資源。</p>');
   }catch(e){SH('resList','<p style="color:var(--muted);font-size:.84rem;text-align:center;padding:1rem">⚠️ 載入失敗，請檢查網路連線後重新整理。</p>');}
 }
@@ -1222,7 +1236,7 @@ function switchFeedbackTab(tab){
   G('block-submit').style.display=isSub?'block':'none'; G('block-feedback').style.display=isSub?'none':'block';
   G('tab-sub-btn').style.background=isSub?'var(--navy3)':'#f1f5f9'; G('tab-sub-btn').style.color=isSub?'#fff':'var(--muted)';
   G('tab-fb-btn').style.background=isSub?'#f1f5f9':'var(--navy3)'; G('tab-fb-btn').style.color=isSub?'var(--muted)':'#fff';
-  if(isSub)initBotCheck('sub','sub-bc-label','sub-bc-ans');else initBotCheck('fb','fb-bc-label','fb-bc-ans');
+  if(isSub){toggleSubmissionFields();initBotCheck('sub','sub-bc-label','sub-bc-ans');}else initBotCheck('fb','fb-bc-label','fb-bc-ans');
 }
 async function submitFeedback(){
   if(!checkBot('fb','fb-bc-ans','fb-hp'))return;
@@ -1233,12 +1247,15 @@ async function submitFeedback(){
   catch(e){showToast('送出失敗：'+e.message,'error');}
 }
 function resetFeedback(){['fb-title','fb-body','fb-name','fb-email'].forEach(i=>G(i).value='');show('feedbackForm');hide('feedbackSuccess');initBotCheck('fb','fb-bc-label','fb-bc-ans');}
+function toggleSubmissionFields(){G('toolSubmissionFields').style.display=G('sub-theme').value==='AI_TOOL'?'block':'none';}
 async function submitSubmission(){
   if(!checkBot('sub','sub-bc-ans','sub-hp'))return;
-  const email=V('sub-email'),title=V('sub-title'),summary=V('sub-summary'),body=V('sub-body');
-  if(!email||!title||!summary||!body){showToast('請填寫 Email、標題、摘要與內容','error');return;}
+  const isTool=G('sub-theme').value==='AI_TOOL';
+  const email=V('sub-email'),title=V('sub-title'),summary=V('sub-summary'),body=V('sub-body'),toolUrl=V('sub-tool-url'),toolCategory=G('sub-tool-category').value;
+  if(!email||!title||!summary||!body||(isTool&&!toolUrl)){showToast(isTool?'請填寫 Email、工具名稱、網址與介紹':'請填寫 Email、標題、摘要與內容','error');return;}
   if(!/\S+@\S+\.\S+/.test(email)){showToast('請輸入有效的 Email 地址','error');return;}
-  try{await sb('POST','submissions',{},{theme:G('sub-theme').value,name:V('sub-name')||'匿名',email,title,summary,body,prompt:V('sub-prompt'),status:'pending'});hide('submissionForm');G('submissionSuccess').style.display='block';}
+  if(isTool&&!/^https?:\/\//i.test(toolUrl)){showToast('請輸入有效的 http 或 https 網址','error');return;}
+  try{await sb('POST','submissions',{},{theme:G('sub-theme').value,name:V('sub-name')||'匿名',email,title,summary,body,prompt:V('sub-prompt'),tool_url:isTool?toolUrl:null,tool_category:isTool?toolCategory:null,status:'pending'});hide('submissionForm');G('submissionSuccess').style.display='block';}
   catch(e){showToast('送出失敗：'+e.message,'error');}
 }
 function resetSubmission(){['sub-title','sub-summary','sub-body','sub-name','sub-email','sub-prompt'].forEach(i=>G(i).value='');show('submissionForm');G('submissionSuccess').style.display='none';initBotCheck('sub','sub-bc-label','sub-bc-ans');}
@@ -1473,8 +1490,9 @@ async function publishSubmission(id){
   if(!confirm('確定發佈此投稿至文章專區？'))return;
   try{
     const rows=await sb('GET','submissions',{'id':'eq.'+id});const s=rows[0];if(!s)return;
-    await sb('POST','articles',{},{theme:s.theme,title:s.title,author:s.name||'匿名',summary:s.summary,body:s.body,prompt:s.prompt||'',views:0});
-    await sb('PATCH','submissions',{'id':'eq.'+id},{status:'published'});await loadAdminSubmissions();showToast('🚀 投稿已發佈至文章專區！');refreshAdminBadges();
+    if(s.theme==='AI_TOOL'){await sb('POST','resources',{},{title:s.title,category:'AI工具',url:s.tool_url,description:s.summary+'\n\n'+s.body+'\n\n分類：'+(s.tool_category||'其他')});}
+    else{await sb('POST','articles',{},{theme:s.theme,title:s.title,author:s.name||'匿名',summary:s.summary,body:s.body,prompt:s.prompt||'',views:0});}
+    await sb('PATCH','submissions',{'id':'eq.'+id},{status:'published'});await loadAdminSubmissions();showToast(s.theme==='AI_TOOL'?'🤖 AI 工具已發布！':'🚀 投稿已發佈至文章專區！');refreshAdminBadges();
   }catch(e){showToast('發佈失敗：'+e.message,'error');}
 }
 async function deleteSubmission(id){
@@ -1566,25 +1584,7 @@ G('ann-date').value=new Date().toISOString().slice(0,10);
   },{passive:true});
 })();
 
-// ── 動態修正 nav 高度 ──
-function adjustBodyPadding(){
-  var nav=document.querySelector('nav');
-  if(!nav)return;
-  var h=nav.getBoundingClientRect().height;
-  if(h>0) document.body.style.paddingTop=h+'px';
-}
-adjustBodyPadding();
-window.addEventListener('load',function(){
-  adjustBodyPadding();
-  setTimeout(adjustBodyPadding,300);
-});
-window.addEventListener('resize',adjustBodyPadding);
-window.addEventListener('orientationchange',function(){setTimeout(adjustBodyPadding,300);});
-(function(){
-  var nav=document.querySelector('nav');
-  if(!nav||!window.ResizeObserver)return;
-  new ResizeObserver(function(){adjustBodyPadding();}).observe(nav);
-})();
+// 原生 sticky 導覽列，不再以 JS 動態改寫 body 高度，降低 iOS Safari 模糊問題。
 </script>
 </body>
 </html>
