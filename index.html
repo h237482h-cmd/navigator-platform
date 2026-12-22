@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0d2b55"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="領航者"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <title>領航者：AI 人事共創平台</title>
@@ -377,7 +377,7 @@
     <div class="feedback-card" id="submissionForm">
       <div style="margin-bottom:.5rem;padding:.7rem 1rem;background:#eff6ff;border:1px solid var(--accent2);border-radius:.6rem;font-size:.82rem;color:var(--navy2);line-height:1.6">💡 投稿內容將由管理員審核，通過後才會發佈至文章專區。</div>
       <div style="margin-bottom:.7rem;margin-top:.7rem"><label>主題分類 *</label>
-        <select id="sub-theme">
+        <select id="sub-theme" onchange="toggleSubmissionFields()">
           <option value="A">主題 A：人事人員常態業務 AI 導入案例</option>
           <option value="B">主題 B：115年人事業務績效考核 AI 導入案例</option>
           <option value="C">主題 C：通用性公務場景導入案例</option>
@@ -402,7 +402,7 @@
     <div class="feedback-success" id="submissionSuccess" style="display:none">
       <div style="font-size:2rem;margin-bottom:.5rem">✍️</div>
       <h3>投稿已送出！</h3>
-      <p>感謝您的投稿，管理員審核通過後將發佈至文章專區，並以 Email 通知您。</p>
+      <p>感謝您的投稿，管理員審核通過後將發佈至對應專區，並以 Email 通知您。</p>
       <button class="btn btn-primary btn-sm" style="margin-top:.9rem" onclick="resetSubmission()">再次投稿</button>
     </div>
   </div>
